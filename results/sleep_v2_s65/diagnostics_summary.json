@@ -1,0 +1,503 @@
+{
+  "results_file": "results/sleep_v2_s65/results_merged.json",
+  "sample_files": {
+    "bilgem_arc_challenge_tr": "results/sleep_v2_s65/__content__merged_s65/samples_bilgem_arc_challenge_tr_2026-12-16T00-17-39.140109.jsonl",
+    "bilgem_gsm8k_tr": "results/sleep_v2_s65/__content__merged_s65/samples_bilgem_gsm8k_tr_2026-12-16T01-40-45.442457.jsonl",
+    "bilgem_hellaswag_tr": "results/sleep_v2_s65/__content__merged_s65/samples_bilgem_hellaswag_tr_2026-12-16T00-17-39.140109.jsonl",
+    "bilgem_piqa_tr": "results/sleep_v2_s65/__content__merged_s65/samples_bilgem_piqa_tr_2026-12-16T00-17-39.140109.jsonl"
+  },
+  "score_comparison": {
+    "tasks": [
+      {
+        "task": "bilgem_arc_challenge_tr",
+        "display_name": "ARC-Challenge-TR",
+        "metric_key": "acc_norm,none",
+        "reproduced": 52.82,
+        "official_bilge_9b": 54.35,
+        "delta": -1.53
+      },
+      {
+        "task": "bilgem_gsm8k_tr",
+        "display_name": "GSM8K-TR",
+        "metric_key": "exact_match,strict-match",
+        "reproduced": 57.92,
+        "official_bilge_9b": 51.48,
+        "delta": 6.44
+      },
+      {
+        "task": "bilgem_hellaswag_tr",
+        "display_name": "Hellaswag-TR",
+        "metric_key": "acc_norm,none",
+        "reproduced": 66.6,
+        "official_bilge_9b": 58.4,
+        "delta": 8.2
+      },
+      {
+        "task": "bilgem_piqa_tr",
+        "display_name": "PIQA-TR",
+        "metric_key": "acc_norm,none",
+        "reproduced": 73.39,
+        "official_bilge_9b": 72.91,
+        "delta": 0.48
+      }
+    ],
+    "reproduced_avg": 62.68,
+    "official_avg": 59.29,
+    "avg_delta": 3.39
+  },
+  "gsm8k_diagnostics": {
+    "total": 1319,
+    "taxonomy": {
+      "correct_strict": 764,
+      "reasoning_or_arithmetic_failure": 453,
+      "format_or_extraction_failure": 78,
+      "truncation_or_empty_failure": 24
+    },
+    "taxonomy_pct": {
+      "correct_strict": 57.92,
+      "reasoning_or_arithmetic_failure": 34.34,
+      "format_or_extraction_failure": 5.91,
+      "truncation_or_empty_failure": 1.82
+    },
+    "accuracy_by_question_length": {
+      "<30_words": {
+        "total": 494,
+        "correct": 348,
+        "acc_pct": 70.45
+      },
+      "30_60_words": {
+        "total": 745,
+        "correct": 395,
+        "acc_pct": 53.02
+      },
+      ">60_words": {
+        "total": 80,
+        "correct": 21,
+        "acc_pct": 26.25
+      }
+    },
+    "accuracy_by_solution_steps": {
+      "6plus_steps": {
+        "total": 150,
+        "correct": 47,
+        "acc_pct": 31.33
+      },
+      "1_3_steps": {
+        "total": 697,
+        "correct": 488,
+        "acc_pct": 70.01
+      },
+      "4_5_steps": {
+        "total": 472,
+        "correct": 229,
+        "acc_pct": 48.52
+      }
+    },
+    "sample_failures": [
+      {
+        "doc_id": 5,
+        "bucket": "reasoning_or_arithmetic_failure",
+        "question": "Lloyd'un bir yumurta çiftliği var. Tavukları günde 252 yumurta üretiyor ve o bu yumurtaları düzinesini 2 dolardan satıyor. Lloyd yumurtalardan haftada ne kadar kazanır?",
+        "gold_answer": "294",
+        "response": " 252 yumurta / 12 = <<252/12=21>>21 düzine yumurta\n21 düzine * $2 = $<<21*2=42>>42\nBu nedenle Lloyd haftada 42 dolar kazanır.\n#### 42"
+      },
+      {
+        "doc_id": 6,
+        "bucket": "reasoning_or_arithmetic_failure",
+        "question": "Mishka 3 çift şort, 3 çift pantolon ve 3 çift ayakkabı satın aldı. Bir çift şortun maliyeti $16.50. Bir çift pantolonun maliyeti $22.50 ve bir çift ayakkabının maliyeti $42. Mishka tüm giyim eşyaları için toplam kaç dolar harcadı?",
+        "gold_answer": "243",
+        "response": " 3 çift şortun maliyeti: 3 * $16.50 = <<3*16.50=49.50>>$49.50\n3 çift pantolonun maliyeti: 3 * $22.50 = <<3*22.50=67.50>>$67.50\n3 çift ayakkabının maliyeti: 3 * $42 = <<3*42=126>>$126\nTüm giyim eşyaları için toplam maliyet: $49.50 + $67.50 + $126 = <<$49.50+$67.50+$126=255.00>>$255.00\n#### 255"
+      },
+      {
+        "doc_id": 19,
+        "bucket": "format_or_extraction_failure",
+        "question": "Üçte ikisi su olan 10 litre portakal içeceğim var ve bunu beşte üçü su olan 15 litre ananas içeceğine eklemek istiyorum. Ancak dökerken, portakal içeceğinin bir litresini döküyorum. Kalan 24 litrenin içinde ne kadar su vardır?",
+        "gold_answer": "15",
+        "response": " 10 litre portakal içeceğinin üçte ikisi su, yani 10 * 2/3 = <<10*2/3=6.666666666666666>>6.666666666666666 litre su var.\nDöküldükten sonra, 6.666666666666666 - 1 = <<6.666666666666666-1=5.666666666666666>>5.666666666666666 litre su var.\n15 litre ananas içeceğinin beşte üçü su, yani 15 * 3/5 = <<15*3/5=9>>9 litre su var.\nBu nedenle, 5.666666666666666 + 9 = <<5.666666666666666+9=14.666666666666666>>"
+      },
+      {
+        "doc_id": 20,
+        "bucket": "truncation_or_empty_failure",
+        "question": "Melanie kapı kapı dolaşan bir satış temsilcisidir. Elektrikli süpürgelerinin üçte birini yeşil evde, 2 tanesini daha kırmızı evde ve geriye kalanın yarısını turuncu evde sattı. Melanie'nin 5 elektrikli süpürgesi kaldıysa, başlangıçta kaç elektrikli süpürgesi vardı?",
+        "gold_answer": "18",
+        "response": " Yeşil evde satılan elektrikli süpürge sayısı = <<1/3*başlangıçtaki elektrikli süpürge sayısı=1/3*başlangıçtaki elektrikli süpürge sayısı>>başlangıçtaki elektrikli süpürge sayısı/3\nKırmızı evde satılan elektrikli süpürge sayısı = 2\nGeriye kalan elektrikli süpürge sayısı = <<başlangıçtaki elektrikli süpürge sayısı - (başlangıçtaki elektrikli süpürge sayısı/3) - 2=2/3*başlangıçtaki elektrikli süpürg"
+      },
+      {
+        "doc_id": 26,
+        "bucket": "reasoning_or_arithmetic_failure",
+        "question": "John tüm oyuncaklarını satmayı ve parayı video oyunları almak için kullanmayı planlıyor. 13 adet lego seti var ve bunları her biri $15'a satıyor. Sonuçta her biri $20'den 8 video oyunu alıyor ve geriye $5'ı kalıyor. Hâlâ kaç lego seti var?",
+        "gold_answer": "2",
+        "response": " 13 lego seti her biri $15'a satılırsa, 13*15 = $<<13*15=195>>195 elde eder\n8 video oyunu her biri $20'ye satın alınırsa, 8*20 = $<<8*20=160>>160 harcar\n$195 - $160 = $<<195-160=35>>35'i kalır\nBu nedenle, 13 lego seti ve 8 video oyunu aldıktan sonra 13+8 = <<13+8=21>>21 oyuncağı var\nBu nedenle, 21-35 = <<21-35= -14>>-14 lego seti var\n#### -14"
+      },
+      {
+        "doc_id": 27,
+        "bucket": "format_or_extraction_failure",
+        "question": "Charlie balmumu mumlar satmak istiyor. Her bir pound balmumu için 10 adet konik mum yapabiliyor. Bir pound balmumu ve fitillerin malzeme maliyeti $10.00. Her bir mumu $2.00'a satarsa, 20 mum yapıp sattığında net kârı ne kadar olur?",
+        "gold_answer": "20",
+        "response": " 20 mum yapmak için 2 pound balmumu gerekir, bu da 2 * $10.00 = $20.00 malzeme maliyeti demektir.\n20 mumun her biri $2.00'a satılırsa, 20 * $2.00 = $40.00 gelir elde edilir.\nBu nedenle, 20 mum yapıp sattığında net kârı $40.00 - $20.00 = $20.00 olur.\n#### $20.00"
+      },
+      {
+        "doc_id": 30,
+        "bucket": "reasoning_or_arithmetic_failure",
+        "question": "Carlos bir limon ağacı dikiyor. Ağacı dikmek 90$ tutacak. Her yıl 7 limon verecek ve bunları her biri 1.5$'dan satabilecek. Ağacı sulamak ve beslemek yılda 3$ tutuyor. Limon ağacından para kazanmaya başlaması kaç yıl sürer?",
+        "gold_answer": "13",
+        "response": " Carlos'un ağacı dikmek için 90$ ödemesi gerekiyor, bu yüzden ilk yıl 90$ - 3$ = $<<90-3=87>>87$ kar elde ediyor.\nCarlos her yıl 7 limon satıyor, bu yüzden 7*1.5$ = $<<7*1.5=10.5>>10.5$ kazanıyor.\nBu nedenle, Carlos'un her yıl 87$ + 10.5$ = $<<87+10.5=97.5>>97.5$ kar elde etmesi gerekiyor.\n97.5$ kar elde etmek için 1 yıl daha gerekiyor, bu yüzden Carlos'un limon ağacından para kazanmaya başlaması "
+      },
+      {
+        "doc_id": 32,
+        "bucket": "reasoning_or_arithmetic_failure",
+        "question": "Besin değeri bilgisine göre, bir paket cipsin porsiyon başına 250 kalorisi vardır. 300g'lık bir pakette 5 porsiyon varsa, günlük kalori hedefiniz 2000 ise ve zaten 1800 kalori tükettiyseniz kaç gram yiyebilirsiniz?",
+        "gold_answer": "48",
+        "response": " 5 porsiyon 5*250=<<5*250=1250>>1250 kalori eder\n300g'lık bir pakette 1250 kalori vardır, bu yüzden 300-1250=<<300-1250= -950>>-950 kalori yiyebilirsiniz\n-950/250=<<-950/250= -3.8>>-3.8 porsiyon\n-3.8*300=<<-3.8*300= -1140>>-1140g yiyebilirsiniz\n-1140+1800=<<-1140+1800=660>>660 kalori yiyebilirsiniz\n660/250=<<660/250=2.64>>2.64 porsiyon\n2.64*300=<<2.64*300= 792>>792g yiyebilirsiniz\n#### 792"
+      },
+      {
+        "doc_id": 33,
+        "bucket": "reasoning_or_arithmetic_failure",
+        "question": "Gloria ayakkabı alışverişi yaparken ayakkabı bütçesine uyan bir çift bot bulur. Ancak bot ile birlikte toplam fiyatı bottan beş dolar daha az olan iki çift topuklu ayakkabı arasında seçim yapmak zorundadır. Bir çift topuklu ayakkabı 33 dolar ve diğeri bunun iki katı fiyatındaysa, bot kaç dolardır?",
+        "gold_answer": "104",
+        "response": " Bir çift topuklu ayakkabı 33 dolar ise, diğer çift topuklu ayakkabı 33 dolar * 2 = <<33*2=66>>66 dolar tutar.\nBotun fiyatı, topuklu ayakkabıların toplam fiyatından 5 dolar daha azdır, bu yüzden bot 66 dolar - 5 dolar = <<66-5=61>>61 dolar tutar.\n#### 61"
+      },
+      {
+        "doc_id": 37,
+        "bucket": "reasoning_or_arithmetic_failure",
+        "question": "Candice, kahve dükkanındaki işine gitmeden önce çantasına 80 adet Post-it notu koydu. Yolda mağazaya uğrayıp bir paket Post-it notu satın aldı; İş yerinde, 220 farklı kahve fincanının her birine tek bir Post-it notu yapıştırdı. Eğer genel olarak 23 Post-it notu kaldıysa, satın aldığı pakette kaç ade",
+        "gold_answer": "163",
+        "response": " 80 + 1 + 23 = <<80+1+23=104>>104 adet Post-it notu kullandı\nBu nedenle satın aldığı pakette 104 - 1 = <<104-1=103>>103 adet Post-it notu vardı.\n#### 103"
+      },
+      {
+        "doc_id": 39,
+        "bucket": "reasoning_or_arithmetic_failure",
+        "question": "İki tren aynı anda San Rafael'den ayrılır. Batıya doğru seyahat etmeye başlarlar, her ikisi de 80 mil yol gider. Ertesi gün, kuzeye doğru seyahat ederek 150 mil yol kat ederler. İki günde her bir tren tarafından kat edilen mesafe nedir?",
+        "gold_answer": "230",
+        "response": " Her bir tren 80+80=<<80+80=160>>160 mil yol kat etti\n#### 160"
+      },
+      {
+        "doc_id": 41,
+        "bucket": "reasoning_or_arithmetic_failure",
+        "question": "Marie, 12$ tutarında bir tavuk yemeği, her biri 3$ tutarında 5 paket süt, her biri 1,50$ tutarında 4 elma ve birkaç kutu pizza sipariş etti. Marie toplam 50$ ödedi. Her bir kutu pizza 8,50$ tutuyorsa, Marie kaç kutu pizza sipariş etmiştir?",
+        "gold_answer": "2",
+        "response": " Marie'nin sipariş ettiği diğer yiyeceklerin maliyeti: 5*3$ = <<5*3=15>>15$ + 4*1,50$ = <<4*1,50=6>>6$ = <<15+6=21>>21$ olacaktır.\nPizza için ödediği miktar: 50$ - 21$ = <<50-21=29>>29$ olacaktır.\nHer bir kutu pizza 8,50$ tutuyorsa, Marie'nin sipariş ettiği kutu sayısı: 29$ / 8,50$ = <<29/8,5=3,4>>3,4 olacaktır.\nPizza kutularının kesirli bir kısmı olamayacağından, Marie 3 kutu pizza sipariş etmişt"
+      },
+      {
+        "doc_id": 45,
+        "bucket": "reasoning_or_arithmetic_failure",
+        "question": "Dana, yürüyebildiğinden dört kat daha hızlı koşabilir, ancak koşabildiğinin yarısı kadar hızlı sekebilir. Eğer saatte 3 mil sekebiliyorsa, zamanın üçte birini koşarak ve üçte ikisini yürüyerek geçirirse altı saatte kaç mil yol katedebilir?",
+        "gold_answer": "18",
+        "response": " 3 mil/saat * 1/2 = 1.5 mil/saat koşabilir\n3 mil/saat * 4 = 12 mil/saat yürüyebilir\n1.5 mil/saat * 1/3 = 0.5 mil/saat koşarak\n1.5 mil/saat * 2/3 = 1 mil/saat yürüyerek\n0.5 mil/saat * 2 = 1 mil/saat koşarak\n1 mil/saat * 1/3 = 0.33 mil/saat yürüyerek\n0.5 mil/saat * 2 = 1 mil/saat koşarak\n1 mil/saat * 1/3 = 0.33 mil/saat yürüyerek\n0.5 mil/saat * 2 = 1 mil/saat koşarak\n1 mil/saat * 1/3 = 0.33 mil/saat"
+      },
+      {
+        "doc_id": 46,
+        "bucket": "reasoning_or_arithmetic_failure",
+        "question": "Bir hazine avcısı, değerli taşlarla dolu gömülü bir hazine sandığı buldu. Sandıkta 175 elmas, elmaslardan 35 daha az yakut ve yakutların iki katı kadar zümrüt vardı. Sandıkta toplam kaç değerli taş vardı?",
+        "gold_answer": "595",
+        "response": " Sandıkta 175 elmas vardı\nYakut sayısı, 175 - 35 = <<175-35=140>>140 idi\nZümrüt sayısı, 140 * 2 = <<140*2=280>>280 idi\nToplam değerli taş sayısı, 175 + 140 + 280 = <<175+140+280=585>>585 idi\n#### 585"
+      },
+      {
+        "doc_id": 48,
+        "bucket": "format_or_extraction_failure",
+        "question": "Bir tüccar, 2 satın alma planı arasında bir seçim yapmak istiyor: 5.000 $ değerinde mücevherat veya 8.000 $ değerinde elektronik cihazlar. Mali danışmanı, mücevherat piyasasının aynı ay içinde %2,5 artacağını, elektronik cihazlar piyasasının ise %1,2 yükseleceğini tahmin ediyor. Tüccar bu ayın sonun",
+        "gold_answer": "125",
+        "response": " Mücevherat piyasası %2,5 artarsa, 5.000$ * 0,025 = $<<5000*0.025=125>>125$ kâr elde eder.\nElektronik cihazlar piyasası %1,2 artarsa, 8.000$ * 0,012 = $<<8000*0.012=96>>96$ kâr elde eder.\nBu ayki toplam kâr $125+96 = <<125+96=221>>221$ olur.\n#### 221"
+      }
+    ]
+  },
+  "mc_diagnostics": {
+    "bilgem_arc_challenge_tr": {
+      "total": 1172,
+      "acc_pct": 47.61,
+      "acc_norm_pct": 52.82,
+      "num_errors": 553,
+      "margin_buckets": {
+        "clear_miss (>=0.25)": 166,
+        "close (<0.25)": 271,
+        "near_miss (<0.05)": 116
+      },
+      "gold_ranks_on_errors": {
+        "rank_2": 269,
+        "rank_3": 164,
+        "rank_4": 120
+      },
+      "top_high_confidence_errors": [
+        {
+          "doc_id": 501,
+          "margin": 4.4062,
+          "gold_rank": 4,
+          "prompt": "Soru: Bir ebeveyn kahverengi gözlüdür (BB) ve mavi gözlü (bb) olan başka bir ebeveynle çocukları olur. Çocuklarından birinin mavi gözlü olma olasılığı nedir?\nCevap:",
+          "gold_choice": "0%",
+          "predicted_choice": "100%"
+        },
+        {
+          "doc_id": 205,
+          "margin": 2.0938,
+          "gold_rank": 4,
+          "prompt": "Soru: Genç bir okyanus hayvanının iki ebeveyni var. Ebeveynlerin her birinin sekiz kolu var. Genç hayvanın büyük olasılıkla kaç kolu vardır?\nCevap:",
+          "gold_choice": "8",
+          "predicted_choice": "16"
+        },
+        {
+          "doc_id": 45,
+          "margin": 2.0276,
+          "gold_rank": 3,
+          "prompt": "Soru: Tuzu sudan ayırmanın en iyi yolu şunun kullanılmasıdır:\nCevap:",
+          "gold_choice": "ısı.",
+          "predicted_choice": "bir mıknatıs."
+        },
+        {
+          "doc_id": 58,
+          "margin": 2.0,
+          "gold_rank": 4,
+          "prompt": "Soru: Dünya'daki bahçe bitkileri hayatta kalmak için dört kaynağa ihtiyaç duyar: toprak, hava, su ve güneş ışığı. Bu kaynaklardan kaç tanesi Ay'da veya başka bir gezegende yaşamın var olması için gereklidir?\nCevap:",
+          "gold_choice": "4",
+          "predicted_choice": "3"
+        },
+        {
+          "doc_id": 314,
+          "margin": 1.4617,
+          "gold_rank": 4,
+          "prompt": "Soru: Gabro ve bazalt magmatik kayaçlar olarak sınıflandırılır. İsimleri farklı olsa da, aynı kimyasal bileşime sahiptirler. Jeologlar, bu iki kayaç türünü birbirinden ayırt etmek için tanımlama amacıyla normalde hangi özelliği kullanırlar?",
+          "gold_choice": "köken",
+          "predicted_choice": "doku"
+        },
+        {
+          "doc_id": 1049,
+          "margin": 1.4185,
+          "gold_rank": 3,
+          "prompt": "Soru: Hangisi fotosentezde kullanılmaz?\nCevap:",
+          "gold_choice": "azot",
+          "predicted_choice": "karbon dioksit"
+        },
+        {
+          "doc_id": 381,
+          "margin": 1.4062,
+          "gold_rank": 3,
+          "prompt": "Soru: Bir öğrenci, oda havasıyla doldurulmuş, hava sızdırmaz, şeffaf bir kaba canlı yeşil bir bitki yerleştirdi. Kap bir hafta boyunca güneş ışığına maruz bırakıldı. Haftanın sonunda öğrenci, hangi gazların konsantrasyonunun arttığını belir",
+          "gold_choice": "O_{2}",
+          "predicted_choice": "CO"
+        },
+        {
+          "doc_id": 1033,
+          "margin": 1.127,
+          "gold_rank": 4,
+          "prompt": "Soru: Okyanus suyunda bulunan çözünmüş oksijen miktarı değişkenlik gösterebilir. Bu faktörlerden hangisindeki bir artış, okyanus suyunun oksijen içeriğinde bir artışa neden olur?\nCevap:",
+          "gold_choice": "basınç",
+          "predicted_choice": "sıcaklık"
+        },
+        {
+          "doc_id": 998,
+          "margin": 1.1159,
+          "gold_rank": 4,
+          "prompt": "Soru: Resif oluşturan mercanlar, dokularında yaşayan fotosentetik alglerle birlikte çalışır. Bir mercan resifindeki alglerin hayatta kalmak için büyük olasılıkla kullanabileceği enerji türü hangisidir?\nCevap:",
+          "gold_choice": "ışınım",
+          "predicted_choice": "kimyasal"
+        },
+        {
+          "doc_id": 1018,
+          "margin": 1.0977,
+          "gold_rank": 2,
+          "prompt": "Soru: HCl, Zn'ye eklenirse beklenen bir ürün ne olur?\nCevap:",
+          "gold_choice": "ZnCl_{2}",
+          "predicted_choice": "ZnCl"
+        }
+      ]
+    },
+    "bilgem_hellaswag_tr": {
+      "total": 1554,
+      "acc_pct": 59.2,
+      "acc_norm_pct": 66.6,
+      "num_errors": 519,
+      "margin_buckets": {
+        "close (<0.25)": 256,
+        "near_miss (<0.05)": 250,
+        "clear_miss (>=0.25)": 13
+      },
+      "gold_ranks_on_errors": {
+        "rank_4": 68,
+        "rank_2": 313,
+        "rank_3": 138
+      },
+      "top_high_confidence_errors": [
+        {
+          "doc_id": 261,
+          "margin": 0.5173,
+          "gold_rank": 4,
+          "prompt": "[başlık] Mac OS X'te RAR Dosyaları Nasıl Açılır?  (Resimlerle) [bölüm] Unarchiver uygulamasını indir. [adım] Unarchiver, Mac bilgisayarında RAR dosyalarını açmanı sağlayan bir uygulamadır. Bunu indirmek için aşağıdakileri uygula:Mac bilgisa",
+          "gold_choice": "Arama çubuğunaunarchiveryazıp⏎Returntuşuna bas. \"Unarchiver\" başlığının altındakiİndirbutonuna tıkla.",
+          "predicted_choice": "App Store penceresinin sol alt tarafındaki arama çubuğuna tıkla. Unarchiver’ı aramadan önce App Store’u kapat, böylece sonuçlar daha hızlı yüklenir."
+        },
+        {
+          "doc_id": 384,
+          "margin": 0.5077,
+          "gold_rank": 4,
+          "prompt": "[başlık] Tinder'da \"Selam\" Yazan Bir Kıza Cevap Vermenin  En İyi 11 Yolu [bölüm] Sergilediği çabaya ayak uydur ve topu ona pasla. [adım] Hızlı bir selamlama mesajı göndermek güvenli ve arkadaşça bir yaklaşımdır. Aynı zamanda, \"Hey, şimdi sı",
+          "gold_choice": "Veya ilişki kurmaya başlamak için adını ekle. “Selam, Selin :)”“Selam”“Hey!”“N’aber?”“Sana da selam.”",
+          "predicted_choice": "Mesaja biraz kişilik katmak için üç farklı emoji ekle ama güvenli ve arkadaşça olmak adına hemen konumunu ve saatini istemeyi unutma. Bu yöntem “Hey, şimdi sıra sende”yi kibarca im"
+        },
+        {
+          "doc_id": 41,
+          "margin": 0.4942,
+          "gold_rank": 4,
+          "prompt": "[başlık] Bir Arkadaşına Onu Platonik Olarak Sevdiğini Söylemek [bölüm] Sevginin yalnızca platonik olduğunu belirtmek için bir sevgi ifadesi ekle. [adım] Sadece “Seni seviyorum” demek gayet normal olsa da eğer seni rahat hissettirecekse “kız",
+          "gold_choice": "“Seni seviyorum be kızım!”“Dostum, seni seviyorum. ”“Hey, Bastıbacak!",
+          "predicted_choice": "Eğer ona romantik hisler taşıyorsan, konuşmanın ortasında sadece kendi lakabını tekrar edebilirsin. Ardından hiçbir açıklama yapmadan sohbeti değiştirebilirsin."
+        },
+        {
+          "doc_id": 618,
+          "margin": 0.4648,
+          "gold_rank": 4,
+          "prompt": "[başlık] 🙌 Bu ne demek? [bölüm]  [adım] 🙌 emojisi kutlamayı ve olumlu hisleri temsil eder. 🙌 emojisi, ellerini başının üzerine kaldıran birini tasvir eder. Bu jest, ev sahibi takımı destekleyen veya birisini öven birini gördüğünde yaygındır",
+          "gold_choice": "Aslında, bu emoji aslında, \"Çak bir onluk!\" anlamına gelir, iki tane beşlik çakmak gibi.",
+          "predicted_choice": "Bu gesture, genellikle iki kişinin aynı anda yüksek beş yapmasıyla oluşur. Birlikte başarıyı kutlamak için kullanılır."
+        },
+        {
+          "doc_id": 173,
+          "margin": 0.443,
+          "gold_rank": 4,
+          "prompt": "[başlık] Google Chroma'da Uygunsuz İçerikler Nasıl Engellenir? [bölüm] Chrome tarayıcınıza BlockSite uzantısını ekleyin. [adım] BlockSite Chrome tarayıcınızda yetişkin sitelerini engellemek için kullanabileceğin ücretsiz bir uzantıdır. Bloc",
+          "gold_choice": "\"BlockSite: Block Websites & Stay Focused\" başlığına tıkla. Mavi renkliChrome’a Ekledüğmesine tıkla.",
+          "predicted_choice": "Web Mağazası’na girmeden önce chrome://extensions sayfasını açın ve oradaki arama çubuğuna BlockSite yazın. Çıkan listeden BlockSite’ı sürükleyip tarayıcı araç çubuğuna bırakarak k"
+        },
+        {
+          "doc_id": 363,
+          "margin": 0.3512,
+          "gold_rank": 4,
+          "prompt": "[başlık] Sivrisineklerden Nasıl Kurtulunur [bölüm] Onları sineklikle ez. [adım] Sıradan bir sinek sinekliğinden daha kalın bir metal ya da plastikten yapılan sivrisinek sinekliği yaylı bir telin ucuna monte edilir. Bu, vuruşun hızını artıra",
+          "gold_choice": "Rulo yapılmış bir dergi ya da gazeteyi dene. Yakınında sineklik yok mu?",
+          "predicted_choice": "Yaylı bir telin ucuna monte edilen sivrisinek sinekliği, vuruşun hızını düşürür ama duran bir sivrisineği vurma şansını iki katına çıkarır. Bu yüzden kolunu uzatarak değil, tamamen"
+        },
+        {
+          "doc_id": 146,
+          "margin": 0.3511,
+          "gold_rank": 4,
+          "prompt": "[başlık] Erkek Arkadaşının Cinsel Anlamda Dikkatini Çekmenin Yolları [bölüm] Gözlerini ona dik ve birkaç saniye ona bak. [adım] Gözlerin en güçlü baştan çıkarıcı aracındır ve onları baş başayken veya her ikiniz de dışarıdayken sinyali gönde",
+          "gold_choice": "Aşina olduğu bir edepsiz bakışın varsa bunu yap! Senden azgın sinyaller almaya bayılacaktır.",
+          "predicted_choice": "Niyetini ne kadar gizlersen ondan alacağın duygusal tepki o kadar büyük olur, bu yüzden sinyali netleştirmek için hiçbir işaret verme. Dışarıdayken bakışlarını zemine dikmen, gözle"
+        },
+        {
+          "doc_id": 470,
+          "margin": 0.3494,
+          "gold_rank": 4,
+          "prompt": "[başlık] İvme Nasıl Hesaplanır [bölüm] Newton’un İkinci Hareket Yasasını tanımla. [adım] Newton’un ikinci hareket yasası, bir cisme etki eden kuvvetler dengelenmediğinde cismin ivmeleneceğini belirtmektedir. Bu ivme, cisme etki eden net kuv",
+          "gold_choice": "Newton’un kanunuFnet= m x adenklemiyle ifade edilebilir. BuradaFnetbir cisme etki eden toplam kuvvet,mcismin kütlesi veacismin ivmesidir.",
+          "predicted_choice": "Newton’un ikinci hareket yasasına göre ivme, cisme etki eden net kuvvetle ters orantılı, kütleyle ise doğru orantılıdır. Bu yüzden net kuvvet iki katına çıktığında aynı kütlede ivm"
+        },
+        {
+          "doc_id": 1258,
+          "margin": 0.2971,
+          "gold_rank": 4,
+          "prompt": "[başlık] Ikale sözleşmesi yazılı olmak zorunda mı? [bölüm]  [adım] İş sözleşmesinin ikale yoluyla sonlandırılmasına yönelik iddiaların, başka bir anlatımla ikalenin (sözleşmenin feshi sözleşmesinin) ispatı yazılı şekle bağlı değildir. Her t",
+          "gold_choice": "E. 2012/2235, K. 2012/16652 T. 12.07.2012 (www. kazanci.com.tr) Erişim Tarihi 10 Ağustos 2021.",
+          "predicted_choice": "Bu tür anlaşmaların varlığı, sözlü beyanlarla da tamamen kanıtlanabilir. Yazılı belge şart değildir."
+        },
+        {
+          "doc_id": 180,
+          "margin": 0.2959,
+          "gold_rank": 4,
+          "prompt": "[başlık] Günaydın Mesajına En İyi Karşılık Nasıl Verilir? [bölüm] Eğer karşındaki kişi sabah insanı değilse ona bu konuda biraz takıl. [adım] Belki normalde ilk mesajı hep sen atıyorsundur ya da belki ondan ancak günün ilerleyen saatlerinde",
+          "gold_choice": "Bakıyorum kargalar kahvaltı etmeden kalkmışsın. ”“Benden önce sabah mesajı attığına inanamıyorum!”",
+          "predicted_choice": "Normalde ilk mesajı hep ben atarım ama bugün de ben yazdım, senin önce davranman çok tatlıydı. Günün ilerleyen saatlerinde senden haber almak güzel olurdu, bu yüzden bu erken mesaj"
+        }
+      ]
+    },
+    "bilgem_piqa_tr": {
+      "total": 1838,
+      "acc_pct": 72.52,
+      "acc_norm_pct": 73.39,
+      "num_errors": 489,
+      "margin_buckets": {
+        "close (<0.25)": 214,
+        "near_miss (<0.05)": 229,
+        "clear_miss (>=0.25)": 46
+      },
+      "gold_ranks_on_errors": {
+        "rank_2": 489
+      },
+      "top_high_confidence_errors": [
+        {
+          "doc_id": 1628,
+          "margin": 1.7355,
+          "gold_rank": 2,
+          "prompt": "Soru: Mide bulantısıyla nasıl başa çıkarsınız?\nÇözüm:",
+          "gold_choice": "Kusun.",
+          "predicted_choice": "Daha fazla yemek yiyin."
+        },
+        {
+          "doc_id": 415,
+          "margin": 1.1693,
+          "gold_rank": 2,
+          "prompt": "Soru: Pofuduk slimede, normal slimede genellikle bulunan hangi malzeme yoktur?\nÇözüm:",
+          "gold_choice": "Boraks",
+          "predicted_choice": "Tereyağı"
+        },
+        {
+          "doc_id": 1319,
+          "margin": 0.7081,
+          "gold_rank": 2,
+          "prompt": "Soru: Spor ayakkabı tabanları nasıl temizlenir?\nÇözüm:",
+          "gold_choice": "Misel su kullanın.",
+          "predicted_choice": "Çamaşır suyu ve hardala batırılmış bir boya fırçası kullanın."
+        },
+        {
+          "doc_id": 774,
+          "margin": 0.6598,
+          "gold_rank": 2,
+          "prompt": "Soru: keçeli kalem\nÇözüm:",
+          "gold_choice": "bir  yüze çizebilir",
+          "predicted_choice": "bir  kara tahtaya çizebilir"
+        },
+        {
+          "doc_id": 1410,
+          "margin": 0.6426,
+          "gold_rank": 2,
+          "prompt": "Soru: tuvalet\nÇözüm:",
+          "gold_choice": "Kindle'ı söndür",
+          "predicted_choice": "pirinç pişiricisini söndür"
+        },
+        {
+          "doc_id": 1434,
+          "margin": 0.6314,
+          "gold_rank": 2,
+          "prompt": "Soru: Tavanızı kürlemek için üzerine sürülecek en iyi şey nedir?\nÇözüm:",
+          "gold_choice": "Crisco",
+          "predicted_choice": "Pasta kreması"
+        },
+        {
+          "doc_id": 655,
+          "margin": 0.6101,
+          "gold_rank": 2,
+          "prompt": "Soru: Duygulardan nasıl vazgeçilir?\nÇözüm:",
+          "gold_choice": "ağlayarak dışa vurmak",
+          "predicted_choice": "onları görmezden gelmek"
+        },
+        {
+          "doc_id": 1121,
+          "margin": 0.6082,
+          "gold_rank": 2,
+          "prompt": "Soru: kanepe\nÇözüm:",
+          "gold_choice": "yere oturur",
+          "predicted_choice": "karton kutunun üzerine oturur"
+        },
+        {
+          "doc_id": 848,
+          "margin": 0.6039,
+          "gold_rank": 2,
+          "prompt": "Soru: konserve kutuları\nÇözüm:",
+          "gold_choice": "kalemleri tutabilir",
+          "predicted_choice": "konserve kutularını tutabilir"
+        },
+        {
+          "doc_id": 291,
+          "margin": 0.6009,
+          "gold_rank": 2,
+          "prompt": "Soru: pala\nÇözüm:",
+          "gold_choice": "saç duvarını kesmek",
+          "predicted_choice": "bitki örtüsünü kesmek"
+        }
+      ]
+    }
+  },
+  "recommendations": [
+    "GSM8K-TR has 5.9% format/extraction failures: lightweight Chat/Instruct SFT with strict '#### <answer>' supervision can unlock immediate points without altering core reasoning.",
+    "GSM8K-TR has 34.3% reasoning/arithmetic failures: apply Google Sleep Consolidation (frozen base + math LoRA expert) combined with verified Dreaming (ReST-EM / GRPO on BILGE math training data).",
+    "High near-miss rate (<0.05 norm logprob margin) on Hellaswag-TR, PIQA-TR: prioritize calibration-preserving Sleep Consolidation or DPO/choice-margin tuning while avoiding destructive full-weight updates."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "model_id": "BILGEM-AI/Bilge-9B-base",
+  "use_4bit": true,
+  "vram_gb": 23.66,
+  "math_examples": 3043,
+  "mc_examples": 4497,
+  "total_examples": 7540,
+  "optimizer_steps": 235,
+  "warmup_steps": 18,
+  "lr": 2.5e-05,
+  "skipped_items": 0,
+  "mean_math_loss": 0.5926,
+  "mean_mc_loss": 1.7147,
+  "train_elapsed_sec": 5507.9
+}

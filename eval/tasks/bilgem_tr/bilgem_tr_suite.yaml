@@ -1,0 +1,8 @@
+group: bilgem_tr_suite
+task:
+  - bilgem_arc_challenge_tr
+  - bilgem_hellaswag_tr
+  - bilgem_piqa_tr
+  - bilgem_gsm8k_tr
+metadata:
+  version: 1.0

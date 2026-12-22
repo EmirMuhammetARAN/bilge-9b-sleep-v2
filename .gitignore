@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Secrets & environment
+.env
+.env.*
+
+# Hugging Face caches & downloaded models
+hf_cache/
+.hf_cache/
+models/
+
+# Training / evaluation artifacts
+checkpoints/
+outputs/
+wandb/
+data/raw/
+results/**/samples_*.jsonl
+results/**/__content__*/
+results/**/BILGEM-AI__*/
+archive/
+LINKEDIN_DRAFT.md
+
+# Notebooks & editors
+.ipynb_checkpoints/
+.vscode/
+.idea/
+
+# OS files
+Thumbs.db
+.DS_Store
+Desktop.ini

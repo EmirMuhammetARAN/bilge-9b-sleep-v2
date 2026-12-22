@@ -1,0 +1,40 @@
+{
+  "results": {
+    "bilgem_arc_challenge_tr": {
+      "name": "bilgem_arc_challenge_tr",
+      "alias": "bilgem_arc_challenge_tr",
+      "sample_len": 1172,
+      "acc,none": 0.5221843003412969,
+      "acc_stderr,none": 0.014597001927076213,
+      "acc_norm,none": 0.5622866894197952,
+      "acc_norm_stderr,none": 0.01449757388110822
+    },
+    "bilgem_hellaswag_tr": {
+      "name": "bilgem_hellaswag_tr",
+      "alias": "bilgem_hellaswag_tr",
+      "sample_len": 1554,
+      "acc,none": 0.5952380952380952,
+      "acc_stderr,none": 0.012455450690740905,
+      "acc_norm,none": 0.6743886743886743,
+      "acc_norm_stderr,none": 0.011891021309987041
+    },
+    "bilgem_piqa_tr": {
+      "name": "bilgem_piqa_tr",
+      "alias": "bilgem_piqa_tr",
+      "sample_len": 1838,
+      "acc,none": 0.733949945593036,
+      "acc_stderr,none": 0.010310039263352765,
+      "acc_norm,none": 0.7426550598476604,
+      "acc_norm_stderr,none": 0.010199921064792403
+    },
+    "bilgem_gsm8k_tr": {
+      "name": "bilgem_gsm8k_tr",
+      "alias": "bilgem_gsm8k_tr",
+      "sample_len": 1319,
+      "exact_match,strict-match": 0.5686125852918877,
+      "exact_match_stderr,strict-match": 0.013642195352511575,
+      "exact_match,flexible-extract": 0.5701288855193328,
+      "exact_match_stderr,flexible-extract": 0.013636344017393732
+    }
+  }
+}

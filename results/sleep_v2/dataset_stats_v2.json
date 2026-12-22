@@ -1,0 +1,37 @@
+{
+  "seed": 42,
+  "eval_guard_sizes": {
+    "gsm8k_tr_test": 1319,
+    "arc_challenge_tr_test": 1172,
+    "hellaswag_tr_validation": 1554,
+    "piqa_tr_validation": 1838
+  },
+  "guard_dropped_counts": {
+    "gsm8k_tr_train:ngram_overlap": 14,
+    "arc_tr:ngram_overlap": 5,
+    "arc_tr:exact_match": 3,
+    "piqa_tr:exact_match": 2
+  },
+  "arc_test_ids_count": 1172,
+  "arc_id_overlap_after_filter": 0,
+  "arc_filter_stats": {
+    "total_seen": 4235,
+    "dropped_guard_text": 8,
+    "dropped_dup_text": 13,
+    "dropped_malformed": 13
+  },
+  "arc_kept_count": 4201,
+  "piqa_unique_count": 148,
+  "piqa_oversample": 2,
+  "piqa_total_rows": 296,
+  "piqa_dropped_dup": 0,
+  "piqa_dropped_empty": 0,
+  "mc_train_total": 4497,
+  "gsm8k_clean_total": 7459,
+  "gsm8k_dropped_dup": 0,
+  "gsm8k_dropped_empty": 0,
+  "gsm8k_fewshot_count": 5,
+  "dream_prompts_count": 1500,
+  "dream_prompts_step_ge4": 1500,
+  "gsm8k_hard_gold_count": 1697
+}

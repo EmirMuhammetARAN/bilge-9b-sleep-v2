@@ -1,0 +1,22 @@
+{
+  "results": {
+    "bilgem_arc_challenge_tr": {
+      "name": "bilgem_arc_challenge_tr",
+      "alias": "bilgem_arc_challenge_tr",
+      "sample_len": 1172,
+      "acc,none": 0.4377133105802048,
+      "acc_stderr,none": 0.01449757388110822,
+      "acc_norm,none": 0.46245733788395904,
+      "acc_norm_stderr,none": 0.014570144495075503
+    },
+    "bilgem_gsm8k_tr": {
+      "name": "bilgem_gsm8k_tr",
+      "alias": "bilgem_gsm8k_tr",
+      "sample_len": 1319,
+      "exact_match,strict-match": 0.5799848369977255,
+      "exact_match_stderr,strict-match": 0.013595121688520471,
+      "exact_match,flexible-extract": 0.5799848369977255,
+      "exact_match_stderr,flexible-extract": 0.013595121688520473
+    }
+  }
+}

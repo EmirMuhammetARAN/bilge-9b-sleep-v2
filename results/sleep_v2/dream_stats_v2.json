@@ -1,0 +1,12 @@
+{
+  "model_id": "BILGEM-AI/Bilge-9B-base",
+  "use_4bit": true,
+  "vram_gb": 23.66,
+  "prompts_total": 1500,
+  "prompts_solved": 1050,
+  "solve_rate_pct": 70.0,
+  "verified_dreams_kept": 1815,
+  "unsolved_hard_gold_added": 1228,
+  "total_math_train_items": 3043,
+  "gen_elapsed_sec": 9958.1
+}

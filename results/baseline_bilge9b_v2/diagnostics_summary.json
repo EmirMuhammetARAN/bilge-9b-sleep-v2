@@ -1,0 +1,306 @@
+{
+  "results_file": "results/baseline_bilge9b_v2/results_merged.json",
+  "sample_files": {
+    "bilgem_arc_challenge_tr": "results/baseline_bilge9b_v2/BILGEM-AI__Bilge-9B-base/samples_bilgem_arc_challenge_tr_2026-12-12T16-54-47.553518.jsonl",
+    "bilgem_gsm8k_tr": "results/baseline_bilge9b_v2/BILGEM-AI__Bilge-9B-base/samples_bilgem_gsm8k_tr_2026-12-12T17-15-40.075056.jsonl"
+  },
+  "score_comparison": {
+    "tasks": [
+      {
+        "task": "bilgem_arc_challenge_tr",
+        "display_name": "ARC-Challenge-TR",
+        "metric_key": "acc_norm,none",
+        "reproduced": 46.25,
+        "official_bilge_9b": 54.35,
+        "delta": -8.1
+      },
+      {
+        "task": "bilgem_gsm8k_tr",
+        "display_name": "GSM8K-TR",
+        "metric_key": "exact_match,strict-match",
+        "reproduced": 58.0,
+        "official_bilge_9b": 51.48,
+        "delta": 6.52
+      },
+      {
+        "task": "bilgem_hellaswag_tr",
+        "display_name": "Hellaswag-TR",
+        "metric_key": "missing",
+        "reproduced": null,
+        "official_bilge_9b": 58.4,
+        "delta": null
+      },
+      {
+        "task": "bilgem_piqa_tr",
+        "display_name": "PIQA-TR",
+        "metric_key": "missing",
+        "reproduced": null,
+        "official_bilge_9b": 72.91,
+        "delta": null
+      }
+    ],
+    "reproduced_avg": null,
+    "official_avg": 59.29,
+    "avg_delta": null
+  },
+  "gsm8k_diagnostics": {
+    "total": 1319,
+    "taxonomy": {
+      "reasoning_or_arithmetic_failure": 435,
+      "correct_strict": 765,
+      "format_or_extraction_failure": 88,
+      "truncation_or_empty_failure": 31
+    },
+    "taxonomy_pct": {
+      "reasoning_or_arithmetic_failure": 32.98,
+      "correct_strict": 58.0,
+      "format_or_extraction_failure": 6.67,
+      "truncation_or_empty_failure": 2.35
+    },
+    "accuracy_by_question_length": {
+      "<30_words": {
+        "total": 494,
+        "correct": 348,
+        "acc_pct": 70.45
+      },
+      "30_60_words": {
+        "total": 745,
+        "correct": 393,
+        "acc_pct": 52.75
+      },
+      ">60_words": {
+        "total": 80,
+        "correct": 24,
+        "acc_pct": 30.0
+      }
+    },
+    "accuracy_by_solution_steps": {
+      "6plus_steps": {
+        "total": 150,
+        "correct": 44,
+        "acc_pct": 29.33
+      },
+      "1_3_steps": {
+        "total": 697,
+        "correct": 480,
+        "acc_pct": 68.87
+      },
+      "4_5_steps": {
+        "total": 472,
+        "correct": 241,
+        "acc_pct": 51.06
+      }
+    },
+    "sample_failures": [
+      {
+        "doc_id": 0,
+        "bucket": "reasoning_or_arithmetic_failure",
+        "question": "Gretchen'in 110 madeni parası vardır. Gümüş paralardan 30 tane daha fazla altın para vardır. Gretchen'in kaç tane altın parası vardır?",
+        "gold_answer": "70",
+        "response": " Gümüş para sayısı x olsun, o zaman altın para sayısı x+30 olacaktır.\nx + (x+30) = 110\n2x+30=110\n2x=110-30\n2x=80\nx=80/2\nx=40\nBu nedenle, 40 gümüş para ve 40+30=50 altın para vardır.\n#### 50"
+      },
+      {
+        "doc_id": 5,
+        "bucket": "reasoning_or_arithmetic_failure",
+        "question": "Lloyd'un bir yumurta çiftliği var. Tavukları günde 252 yumurta üretiyor ve o bu yumurtaları düzinesini 2 dolardan satıyor. Lloyd yumurtalardan haftada ne kadar kazanır?",
+        "gold_answer": "294",
+        "response": " Önce bir düzine yumurtanın fiyatını 2 ile çarparak bir yumurtanın fiyatını bulun: 2 * 2 = $4\nSonra bir düzine yumurta sayısını 12'ye bölerek bir yumurta sayısını bulun: 252 / 12 = <<252/12=21>>21 yumurta\nSonra bir yumurtanın fiyatını bir yumurta sayısıyla çarparak bir haftada elde edilen toplam yumurta sayısını bulun: 21 * 4 = $<<21*4=84>>84\nBu nedenle, Lloyd yumurtalardan haftada $84 kazanır.\n##"
+      },
+      {
+        "doc_id": 6,
+        "bucket": "reasoning_or_arithmetic_failure",
+        "question": "Mishka 3 çift şort, 3 çift pantolon ve 3 çift ayakkabı satın aldı. Bir çift şortun maliyeti $16.50. Bir çift pantolonun maliyeti $22.50 ve bir çift ayakkabının maliyeti $42. Mishka tüm giyim eşyaları için toplam kaç dolar harcadı?",
+        "gold_answer": "243",
+        "response": " 3 çift şortun maliyeti: 3 * $16.50 = <<3*16.50=49.50>>$49.50\n3 çift pantolonun maliyeti: 3 * $22.50 = <<3*22.50=67.50>>$67.50\n3 çift ayakkabının maliyeti: 3 * $42 = <<3*42=126>>$126\nTüm giyim eşyaları için toplam maliyet: $49.50 + $67.50 + $126 = <<$49.50+$67.50+$126=235.00>>$235.00\n#### 235"
+      },
+      {
+        "doc_id": 12,
+        "bucket": "format_or_extraction_failure",
+        "question": "Her gün, Wendi, sağlıklı kalmalarına yardımcı olmak için her bir tavuğuna tohum, un kurdu ve sebze içeren üç bardak karışık tavuk yemi verir. Tavuklara yemlerini üç ayrı öğünde verir. Sabah, tavuk sürüsüne 15 bardak yem verir. Öğleden sonra, tavuklarına 25 bardak daha yem verir. Wendi'nin sürüsünde ",
+        "gold_answer": "20",
+        "response": " Wendi, tavuklarına 15 + 25 = <<15+25=40>>40 bardak yem verir.\nHer tavuk, her öğünde 3 bardak yem alır, bu yüzden 3*3=<<3*3=9>>9 bardak yem her tavuk alır.\nWendi'nin sürüsünde 20 tavuk olduğu için, 9*20=<<9*20=180>>180 bardak yem her gün sürüsüne verir.\nWendi, sürüsüne 180 bardak yem verir, bu yüzden günün son öğününde sürüsüne 180 - 40 = <<180-40=140>>140 bardak yem vermesi gerekir.\n#### 140"
+      },
+      {
+        "doc_id": 19,
+        "bucket": "format_or_extraction_failure",
+        "question": "Üçte ikisi su olan 10 litre portakal içeceğim var ve bunu beşte üçü su olan 15 litre ananas içeceğine eklemek istiyorum. Ancak dökerken, portakal içeceğinin bir litresini döküyorum. Kalan 24 litrenin içinde ne kadar su vardır?",
+        "gold_answer": "15",
+        "response": " 10 litre portakal içeceğinde 10 * 3/5 = <<10*3/5=6>>6 litre su vardır.\n15 litre ananas içeceğinde 15 * 2/3 = <<15*2/3=10>>10 litre su vardır.\nDökülen 1 litre portakal içeceğinde 1 * 3/5 = <<1*3/5=0.6>>0.6 litre su vardır.\nBu nedenle, kalan 24 litrede 6 + 10 - 0.6 = <<6+10-0.6=15.4>>15.4 litre su vardır.\n#### 15.4"
+      },
+      {
+        "doc_id": 20,
+        "bucket": "reasoning_or_arithmetic_failure",
+        "question": "Melanie kapı kapı dolaşan bir satış temsilcisidir. Elektrikli süpürgelerinin üçte birini yeşil evde, 2 tanesini daha kırmızı evde ve geriye kalanın yarısını turuncu evde sattı. Melanie'nin 5 elektrikli süpürgesi kaldıysa, başlangıçta kaç elektrikli süpürgesi vardı?",
+        "gold_answer": "18",
+        "response": " 5 elektrikli süpürge, turuncu evde sattığı elektrikli süpürgelerin yarısıdır, bu da 5*2=<<5*2=10>>10 elektrikli süpürge sattığı anlamına gelir.\n10 elektrikli süpürge, kırmızı evde sattığı elektrikli süpürgelerin 2 fazlasıdır, bu da 10-2=<<10-2=8>>8 elektrikli süpürge sattığı anlamına gelir.\n8 elektrikli süpürge, yeşil evde sattığı elektrikli süpürgelerin 3 katıdır, bu da 8/3=<<8/3=2.67>>2.67 elek"
+      },
+      {
+        "doc_id": 21,
+        "bucket": "reasoning_or_arithmetic_failure",
+        "question": "Doubtfire kardeşler, yerel hayvan barınağından sahiplendikleri 7 kedi yavrusuyla eve dönerken anneleri onları arayarak iki ev kedilerinin az önce yavruladığını bildirir. İlk kedileri Patchy'nin, sahiplenilen yavruların üç katı kadar yavrusu olduğunu, diğer kedileri Trixie'nin ise 12 yavrusu olduğunu",
+        "gold_answer": "40",
+        "response": " 7 sahiplenilen yavru + 3 x 7 = <<3*7=21>>21 sahiplenilen yavru\nTrixie'nin 12 yavrusu var, bu yüzden 12 + 21 = <<12+21=33>>33 yavruları var\n#### 33"
+      },
+      {
+        "doc_id": 22,
+        "bucket": "reasoning_or_arithmetic_failure",
+        "question": "Henry, 60 millik bisiklet yolculuğu sırasında iki mola verdi. İlk molasını 20 mil sonra verdi. İkinci molası ise yolculuğun bitiminden 15 mil önceydi. İlk ve ikinci molaları arasında kaç mil yol aldı?",
+        "gold_answer": "25",
+        "response": " İlk ve ikinci molalar arasında 20 + 15 = <<20+15=35>>35 mil yol aldı.\n#### 35"
+      },
+      {
+        "doc_id": 24,
+        "bucket": "format_or_extraction_failure",
+        "question": "Uriah'ın kitap çantası onun için fazla ağırlaşıyor. Çantadan 15 pound çıkarması gerekiyor. Çizgi romanlarının her biri 1/4 pound ve oyuncaklarının her biri 1/2 pound ağırlığında. Eğer 30 çizgi roman çıkarırsa, kaç tane oyuncak çıkarması gerekir?",
+        "gold_answer": "15",
+        "response": " 15 pounddan 15/4=<<15/4=3.75>>3 çizgi roman çıkarabilir.\nYani 15-3=<<15-3=12>>12 pound kalır.\n12 pounddan 12/2=<<12/2=6>>6 oyuncak çıkarabilir.\n#### 6"
+      },
+      {
+        "doc_id": 26,
+        "bucket": "reasoning_or_arithmetic_failure",
+        "question": "John tüm oyuncaklarını satmayı ve parayı video oyunları almak için kullanmayı planlıyor. 13 adet lego seti var ve bunları her biri $15'a satıyor. Sonuçta her biri $20'den 8 video oyunu alıyor ve geriye $5'ı kalıyor. Hâlâ kaç lego seti var?",
+        "gold_answer": "2",
+        "response": " 13 lego seti her biri $15'a satılırsa, 13*15 = $<<13*15=195>>195 kazanır\n8 video oyunu her biri $20'ye satın alınırsa, 8*20 = $<<8*20=160>>160 harcar\n$195 - $160 = $<<195-160=35>>35'i kalır\nBu nedenle, 13 lego seti + 8 video oyunu = 21, ve 21 - 35 = <<21-35= -14>>-14, bu da 14 lego seti daha olduğu anlamına gelir\n#### 14"
+      },
+      {
+        "doc_id": 29,
+        "bucket": "reasoning_or_arithmetic_failure",
+        "question": "Raymond ve Samantha kuzenlerdir. Raymond, Samantha'dan 6 yaş büyüktür. Raymond'un 23 yaşında bir oğlu oldu. Samantha şimdi 31 yaşındaysa, Raymond'un oğlu kaç yıl önce doğmuştur?",
+        "gold_answer": "14",
+        "response": " Raymond, Samantha'dan 6 yaş büyük olduğu için, 23 - 6 = <<23-6=17>>17 yıl önce 17 yaşındaydı.\nBu nedenle, 17 yıl önce, Raymond'un oğlu 17 - 23 = <<17-23=-6>>-6 yıl önce doğdu.\nBu, oğlunun 6 yıl önce doğduğu anlamına gelir.\n#### 6"
+      },
+      {
+        "doc_id": 30,
+        "bucket": "reasoning_or_arithmetic_failure",
+        "question": "Carlos bir limon ağacı dikiyor. Ağacı dikmek 90$ tutacak. Her yıl 7 limon verecek ve bunları her biri 1.5$'dan satabilecek. Ağacı sulamak ve beslemek yılda 3$ tutuyor. Limon ağacından para kazanmaya başlaması kaç yıl sürer?",
+        "gold_answer": "13",
+        "response": " Carlos, ağacı dikmek için 90$ ve her yıl 3$ bakım masrafı olmak üzere toplamda 93$ harcayacak.\nCarlos, 7 limonu 1.5$'dan satarsa, 7*1.5=<<7*1.5=10.5>>10.5$ kazanır.\nBu nedenle, Carlos'un başabaş noktasına gelmesi 93$ - 10.5$ = <<93-10.5=82.5>>82.5 yıl sürer.\n#### 82.5"
+      },
+      {
+        "doc_id": 32,
+        "bucket": "reasoning_or_arithmetic_failure",
+        "question": "Besin değeri bilgisine göre, bir paket cipsin porsiyon başına 250 kalorisi vardır. 300g'lık bir pakette 5 porsiyon varsa, günlük kalori hedefiniz 2000 ise ve zaten 1800 kalori tükettiyseniz kaç gram yiyebilirsiniz?",
+        "gold_answer": "48",
+        "response": " 5 porsiyon 5*250=<<5*250=1250>>1250 kalori içerir.\n300g'lık bir pakette 1250 kalori vardır, bu yüzden 300/1250=<<300/1250=0.24>>0.24 gram yiyebilirsiniz.\n#### 0.24"
+      },
+      {
+        "doc_id": 33,
+        "bucket": "reasoning_or_arithmetic_failure",
+        "question": "Gloria ayakkabı alışverişi yaparken ayakkabı bütçesine uyan bir çift bot bulur. Ancak bot ile birlikte toplam fiyatı bottan beş dolar daha az olan iki çift topuklu ayakkabı arasında seçim yapmak zorundadır. Bir çift topuklu ayakkabı 33 dolar ve diğeri bunun iki katı fiyatındaysa, bot kaç dolardır?",
+        "gold_answer": "104",
+        "response": " Bir çift topuklu ayakkabı 33 dolar ve diğeri bunun iki katı fiyatındadır, bu yüzden 33 dolar * 2 = <<33*2=66>>66 dolar.\nİki çift topuklu ayakkabının toplam fiyatı 33 dolar + 66 dolar = <<33+66=99>>99 dolardır.\nBotun fiyatı, iki çift topuklu ayakkabının toplam fiyatından 5 dolar daha azdır, bu yüzden 99 dolar - 5 dolar = <<99-5=94>>94 dolar.\n#### 94"
+      },
+      {
+        "doc_id": 35,
+        "bucket": "reasoning_or_arithmetic_failure",
+        "question": "Cynthia her gece bir porsiyon dondurma yer. Kutu başına 15 porsiyon dondurma içeren ve kutu maliyeti 4,00 $ olan dondurma kutuları satın alır. 60 gün sonra dondurma için ne kadar harcama yapmış olacaktır?",
+        "gold_answer": "16",
+        "response": " 15*60=<<15*60=900>>900 porsiyon dondurma tüketir.\nBu nedenle, 900/15=<<900/15=60>>60 kutu satın alır.\nBu da 60*4=<<60*4=240>>240 $ harcama yaptığı anlamına gelir.\n#### 240"
+      }
+    ]
+  },
+  "mc_diagnostics": {
+    "bilgem_arc_challenge_tr": {
+      "total": 1172,
+      "acc_pct": 43.77,
+      "acc_norm_pct": 46.25,
+      "num_errors": 630,
+      "margin_buckets": {
+        "clear_miss (>=0.25)": 237,
+        "close (<0.25)": 262,
+        "near_miss (<0.05)": 131
+      },
+      "gold_ranks_on_errors": {
+        "rank_4": 139,
+        "rank_2": 298,
+        "rank_3": 193
+      },
+      "top_high_confidence_errors": [
+        {
+          "doc_id": 501,
+          "margin": 5.3125,
+          "gold_rank": 4,
+          "prompt": "Soru: Bir ebeveyn kahverengi gözlüdür (BB) ve mavi gözlü (bb) olan başka bir ebeveynle çocukları olur. Çocuklarından birinin mavi gözlü olma olasılığı nedir?\nCevap:",
+          "gold_choice": "0%",
+          "predicted_choice": "100%"
+        },
+        {
+          "doc_id": 205,
+          "margin": 3.3125,
+          "gold_rank": 2,
+          "prompt": "Soru: Genç bir okyanus hayvanının iki ebeveyni var. Ebeveynlerin her birinin sekiz kolu var. Genç hayvanın büyük olasılıkla kaç kolu vardır?\nCevap:",
+          "gold_choice": "8",
+          "predicted_choice": "16"
+        },
+        {
+          "doc_id": 579,
+          "margin": 2.4236,
+          "gold_rank": 4,
+          "prompt": "Soru: Hangi kaynak yenilenebilir?\nCevap:",
+          "gold_choice": "su",
+          "predicted_choice": "doğal gaz"
+        },
+        {
+          "doc_id": 45,
+          "margin": 2.3714,
+          "gold_rank": 3,
+          "prompt": "Soru: Tuzu sudan ayırmanın en iyi yolu şunun kullanılmasıdır:\nCevap:",
+          "gold_choice": "ısı.",
+          "predicted_choice": "bir mıknatıs."
+        },
+        {
+          "doc_id": 1078,
+          "margin": 2.3438,
+          "gold_rank": 4,
+          "prompt": "Soru: Dünya yüzeyinin yaklaşık %71'i suyla kaplıdır. Bunun büyük kısmı tuzlu sudur ve okyanuslarda bulunur. Dünyadaki tatlı suyun büyük kısmı nerede bulunur?\nCevap:",
+          "gold_choice": "buz",
+          "predicted_choice": "nehirler"
+        },
+        {
+          "doc_id": 307,
+          "margin": 2.3229,
+          "gold_rank": 4,
+          "prompt": "Soru: Matt uzun boylu, on bir yaşında bir çocuktur. Sağ yanağında bir yara izi vardır. Zekidir ve mükemmel bir davulcudur. Bu özelliklerinden hangisini büyük olasılıkla kalıtım yoluyla almıştır?\nCevap:",
+          "gold_choice": "boyu",
+          "predicted_choice": "sağ yanağındaki yara izi"
+        },
+        {
+          "doc_id": 1049,
+          "margin": 2.1205,
+          "gold_rank": 3,
+          "prompt": "Soru: Hangisi fotosentezde kullanılmaz?\nCevap:",
+          "gold_choice": "azot",
+          "predicted_choice": "karbon dioksit"
+        },
+        {
+          "doc_id": 1162,
+          "margin": 2.0542,
+          "gold_rank": 4,
+          "prompt": "Soru: Bir top beton bir zemine aşağı doğru atılır ve yukarı doğru seker. Topun sekmesini sağlayan yukarı yönlü kuvveti ne sağlar?\nCevap:",
+          "gold_choice": "zemin",
+          "predicted_choice": "top üzerindeki hava sürtünmesi"
+        },
+        {
+          "doc_id": 794,
+          "margin": 1.886,
+          "gold_rank": 4,
+          "prompt": "Soru: 17. yüzyılda, diğer gezegenlere olan mesafeyi tahmin etmek için bilim insanları ilk olarak gezegeni Dünya yüzeyindeki iki farklı konumdan gözlemleme tekniğini kullandılar. Bilim insanları Dünya'dan olan mesafeyi hesaplamak için gezege",
+          "gold_choice": "konum",
+          "predicted_choice": "görünür parlaklık"
+        },
+        {
+          "doc_id": 863,
+          "margin": 1.8372,
+          "gold_rank": 4,
+          "prompt": "Soru: İnsan vücudunda enfeksiyon ve hastalığa karşı ilk savunma hattı nedir?\nCevap:",
+          "gold_choice": "deri",
+          "predicted_choice": "beyaz kan hücreleri"
+        }
+      ]
+    }
+  },
+  "recommendations": [
+    "GSM8K-TR has 6.7% format/extraction failures: lightweight Chat/Instruct SFT with strict '#### <answer>' supervision can unlock immediate points without altering core reasoning.",
+    "GSM8K-TR has 33.0% reasoning/arithmetic failures: apply Google Sleep Consolidation (frozen base + math LoRA expert) combined with verified Dreaming (ReST-EM / GRPO on BILGE math training data)."
+  ]
+}
