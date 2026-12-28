@@ -253,7 +253,7 @@ def main() -> None:
     verify_yaml_tasks()
     verify_live_hf_schemas()
     verify_diagnostics_smoke()
-    print("\nAll Phase 1 verification checks passed.")
+    print("\nAll verification checks passed.")
 
 
 if __name__ == "__main__":

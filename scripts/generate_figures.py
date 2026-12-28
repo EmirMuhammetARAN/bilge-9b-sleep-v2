@@ -72,8 +72,8 @@ def plot_benchmark_comparison(clean_base: dict[str, float], sleep_v2: dict[str, 
 
     fig, ax = plt.subplots(figsize=(11.2, 6.2), dpi=300)
     b1 = ax.bar(x - width, official_vals, width, label="Official Bilge-9B-base", color="#94A3B8", edgecolor="white", linewidth=0.6)
-    b2 = ax.bar(x, base_vals, width, label="Clean Baseline (Phase 1)", color="#3B82F6", edgecolor="white", linewidth=0.6)
-    b3 = ax.bar(x + width, v2_vals, width, label="Bilge-9B-Sleep-v2 (Ours)", color="#0F766E", edgecolor="white", linewidth=0.6)
+    b2 = ax.bar(x, base_vals, width, label="Clean Baseline", color="#3B82F6", edgecolor="white", linewidth=0.6)
+    b3 = ax.bar(x + width, v2_vals, width, label="Bilge-9B-Sleep-v2", color="#0F766E", edgecolor="white", linewidth=0.6)
 
     for bars, color in ((b1, "#475569"), (b2, "#1D4ED8")):
         for bar in bars:

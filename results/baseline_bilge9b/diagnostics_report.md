@@ -261,7 +261,7 @@ Cevap: | Pred: `nehirler` vs Gold: `buz`
   - doc 1121 (margin=0.6787, gold_rank=2): Soru: kanepe
 Çözüm: | Pred: `karton kutunun üzerine oturur` vs Gold: `yere oturur`
 
-## 4. Phase 2 Actionable Recommendations
+## 4. Actionable Recommendations
 
 - GSM8K-TR has 7.7% format/extraction failures: lightweight Chat/Instruct SFT with strict '#### <answer>' supervision can unlock immediate points without altering core reasoning.
 - GSM8K-TR has 68.3% truncation/empty failures: ensure stop tokens and max_gen_toks >= 512, and train concise step-by-step Turkish CoT.

@@ -1,4 +1,4 @@
-"""Phase 3 (Bilge-9B-Sleep-v2): Pure 5-shot Dreaming + Joint Completion-Only Math & Contrastive MC LoRA."""
+"""Bilge-9B-Sleep-v2: Pure 5-shot Dreaming + Joint Completion-Only Math & Contrastive MC LoRA."""
 
 from __future__ import annotations
 
@@ -555,7 +555,7 @@ def train_joint_sleep_v2(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Phase 3 Bilge-9B-Sleep-v2 pipeline.")
+    parser = argparse.ArgumentParser(description="Bilge-9B-Sleep-v2 training and merge pipeline.")
     parser.add_argument("--model_id", type=str, default="BILGEM-AI/Bilge-9B-base")
     parser.add_argument("--data_dir", type=Path, default=Path("data/sleep_v2"))
     parser.add_argument("--lora_output_dir", type=Path, default=Path("outputs/bilge_9b_sleep_v2"))

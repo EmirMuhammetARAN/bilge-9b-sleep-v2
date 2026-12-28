@@ -1,4 +1,4 @@
-"""Build zero-leakage Phase 3 dataset for Bilge-9B-Sleep-v2 (Pure 5-shot Dreaming + Contrastive MC)."""
+"""Build zero-leakage dataset for Bilge-9B-Sleep-v2 (Pure 5-shot Dreaming + Contrastive MC)."""
 
 from __future__ import annotations
 
@@ -74,7 +74,7 @@ def _write_jsonl(path: Path, rows: List[Dict[str, Any]]) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Build Phase 3 dataset for Bilge-9B-Sleep-v2.")
+    parser = argparse.ArgumentParser(description="Build dataset for Bilge-9B-Sleep-v2.")
     parser.add_argument("--output_dir", type=Path, default=Path("data/sleep_v2"))
     parser.add_argument("--dream_count", type=int, default=1500)
     parser.add_argument("--piqa_oversample", type=int, default=2)

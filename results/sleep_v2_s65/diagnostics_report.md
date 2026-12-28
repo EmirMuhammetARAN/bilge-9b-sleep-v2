@@ -183,7 +183,7 @@ Cevap: | Pred: `3` vs Gold: `4`
   - doc 1410 (margin=0.6426, gold_rank=2): Soru: tuvalet
 Çözüm: | Pred: `pirinç pişiricisini söndür` vs Gold: `Kindle'ı söndür`
 
-## 4. Phase 2 Actionable Recommendations
+## 4. Actionable Recommendations
 
 - GSM8K-TR has 5.9% format/extraction failures: lightweight Chat/Instruct SFT with strict '#### <answer>' supervision can unlock immediate points without altering core reasoning.
 - GSM8K-TR has 34.3% reasoning/arithmetic failures: apply Google Sleep Consolidation (frozen base + math LoRA expert) combined with verified Dreaming (ReST-EM / GRPO on BILGE math training data).

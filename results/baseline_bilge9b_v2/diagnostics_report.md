@@ -143,7 +143,7 @@ Cevap: | Pred: `bir mıknatıs.` vs Gold: `ısı.`
   - doc 1078 (margin=2.3438, gold_rank=4): Soru: Dünya yüzeyinin yaklaşık %71'i suyla kaplıdır. Bunun büyük kısmı tuzlu sudur ve okyanuslarda bulunur. Dünyadaki tatlı suyun büyük kısmı nerede bulunur?
 Cevap: | Pred: `nehirler` vs Gold: `buz`
 
-## 4. Phase 2 Actionable Recommendations
+## 4. Actionable Recommendations
 
 - GSM8K-TR has 6.7% format/extraction failures: lightweight Chat/Instruct SFT with strict '#### <answer>' supervision can unlock immediate points without altering core reasoning.
 - GSM8K-TR has 33.0% reasoning/arithmetic failures: apply Google Sleep Consolidation (frozen base + math LoRA expert) combined with verified Dreaming (ReST-EM / GRPO on BILGE math training data).

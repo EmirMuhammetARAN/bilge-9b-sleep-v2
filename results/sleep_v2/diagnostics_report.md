@@ -174,7 +174,7 @@ Cevap: | Pred: `10 yıl` vs Gold: `5 yıl`
   - doc 774 (margin=0.6496, gold_rank=2): Soru: keçeli kalem
 Çözüm: | Pred: `bir  kara tahtaya çizebilir` vs Gold: `bir  yüze çizebilir`
 
-## 4. Phase 2 Actionable Recommendations
+## 4. Actionable Recommendations
 
 - GSM8K-TR has 5.8% format/extraction failures: lightweight Chat/Instruct SFT with strict '#### <answer>' supervision can unlock immediate points without altering core reasoning.
 - GSM8K-TR has 35.1% reasoning/arithmetic failures: apply Google Sleep Consolidation (frozen base + math LoRA expert) combined with verified Dreaming (ReST-EM / GRPO on BILGE math training data).

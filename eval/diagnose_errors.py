@@ -365,7 +365,7 @@ def analyze_mc_samples(task_name: str, sample_path: Path) -> Dict[str, Any]:
 
 
 def build_recommendations(summary: Dict[str, Any]) -> List[str]:
-    """Generate Phase 2 training recommendations grounded in observed error buckets."""
+    """Generate training recommendations grounded in observed error buckets."""
     recs: List[str] = []
     gsm = summary.get("gsm8k_diagnostics")
     if gsm and gsm.get("total", 0) > 0:
@@ -410,7 +410,7 @@ def build_recommendations(summary: Dict[str, Any]) -> List[str]:
         )
     if not recs:
         recs.append(
-            "Run full lm-eval with --log_samples across all 4 tasks to populate sample-level diagnostics and calibrate Phase 2."
+            "Run full lm-eval with --log_samples across all 4 tasks to populate sample-level diagnostics and calibrate post-training."
         )
     return recs
 
@@ -490,7 +490,7 @@ def render_markdown_report(summary: Dict[str, Any]) -> str:
                     )
             lines.append("")
 
-    lines.extend(["## 4. Phase 2 Actionable Recommendations", ""])
+    lines.extend(["## 4. Actionable Recommendations", ""])
     for rec in summary.get("recommendations", []):
         lines.append(f"- {rec}")
 
